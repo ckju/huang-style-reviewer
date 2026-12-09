@@ -1,0 +1,18 @@
+# 论文与语料（版权物，不入库）
+paper/
+corpus/method/
+corpus/model-revision/
+corpus/review/
+corpus/application/
+corpus/_manifest.json
+corpus/index.yaml
+tools/id_registry.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# 系统
+.DS_Store
+Thumbs.db

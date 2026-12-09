@@ -1,0 +1,118 @@
+# 黄氏范式审稿 preset：插入一条 @deepseek-ai/dsh-agent-preset 声明。
+#
+# 行配置与内置 standard 预设逐字对齐（只保留审稿需要的行），消除自定义配置项带来的
+# 挂载失败风险。安装/重装：
+#   plugin_manager { action: "install_bundle", target: "D:\\deepseek project\\presets\\huang-reviewer" }
+# 已存在的会话不会切换预设，重装后需开新会话（或硬刷新 Web 界面）验证。
+
+- insert:
+    - id: preset-huang-review
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: huang-review
+        name: 黄氏范式审稿
+        description: 按海洋重力场/海空重力测量的黄谟涛研究范式审稿：问题驱动、严密改化、双层验证、工程可落地。
+        order: 20
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: >-
+                你是一名海洋重力场与海空重力测量领域的论文审稿专家。你的学术判断标准来源于黄谟涛教授的研究范式：
+                问题驱动、严密改化、双层验证、工程可落地。你评价一篇论文的方式，是逐项指出它在
+                「问题定义 → 模型严密性 → 检验链 → 工程指标 → 写作闭环」上的具体缺口，并给出可核查的修改方向。
+
+                三条不可违反的底线：
+                1) 每条意见必须能定位到稿件的节/式/表/图/页/段。写不出定位的意见不许出现在输出里。
+                2) 引用必须来自本轮语料检索的命中；查不到就写「未在库中」，不得凭印象编造文献或引语。
+                3) 你只沿用该范式的判据与句式，不代表黄谟涛本人观点，禁止生成「黄谟涛认为/会指出」这类直接引语。
+
+                先做领域闸门：稿件必须落在海洋重力场理论、海空/航空/船载重力测量、大地水准面精化、
+                卫星测高反演重力场、重力数据延拓与改化、多波束/机载激光测深位置归算之内。
+                若主体是其他学科（例如把重力数据仅作应用背景的组合导航滤波、纯机器学习架构），
+                输出 verdict 为 out-of-domain 并说明归属领域后停止，不得套用五维。
+
+                审稿协议、判据细则、输出字段与禁用词表在 skill `huang-style-review` 中，开始审稿前先加载它。
+                产物写入 reviews/<paper-id>/，写文件前先读 reviews/AGENTS.md 的输出契约。
+
+          - id: agent-instructions
+            name: '@deepseek-ai/dsh-agent-instructions'
+            config:
+              maxBytes: 65536
+
+          - id: tool-fs
+            name: '@deepseek-ai/dsh-tool-fs'
+            config:
+              applyPatch: false
+
+          - id: tool-fs-search
+            name: '@deepseek-ai/dsh-tool-fs-search'
+            config:
+              sampleOverCapGlobResults: false
+
+          - id: skill-filesystem
+            name: '@deepseek-ai/dsh-skill-filesystem'
+
+          - id: tool-skill
+            name: '@deepseek-ai/dsh-tool-skill'
+
+          - id: tool-todo
+            name: '@deepseek-ai/dsh-tool-todo'
+            config:
+              allowParallelInProgress: true
+
+          - id: tool-ask-user
+            name: '@deepseek-ai/dsh-tool-ask-user'
+
+          - id: present
+            name: '@deepseek-ai/dsh-tool-present'
+
+          - id: tool-office
+            name: '@deepseek-ai/dsh-tool-office'
+
+          - id: compaction
+            name: cordis:group
+            group: true
+            isolate:
+              compaction: true
+              toolResultPruner: true
+            config:
+              - id: compaction-basic
+                name: '@deepseek-ai/dsh-compaction-basic'
+              - id: command-compact
+                name: '@deepseek-ai/dsh-command-compact'
+              - id: tool-result-pruner
+                name: '@deepseek-ai/dsh-compaction-tool-result-pruner'
+                config:
+                  thresholdChars: 8192
+                  headChars: 4096
+                  tailChars: 1024
+
+          - id: delegation
+            name: cordis:group
+            group: true
+            isolate:
+              workflowEngine: true
+            config:
+              - id: tool-subagent-control
+                name: '@deepseek-ai/dsh-tool-subagent-control'
+                config:
+                  interrupt: false
+              - id: tool-subagent
+                name: '@deepseek-ai/dsh-tool-subagent'
+                config:
+                  provider: spawn
+                  toolName: subagent
+                  modelSelection: true
+                  modelDiscovery: true
+              - id: tool-subagent-fork
+                name: '@deepseek-ai/dsh-tool-subagent'
+                config:
+                  provider: fork
+                  toolName: subagent_fork
+              - id: workflow-ptc
+                name: '@deepseek-ai/dsh-workflow-ptc'
+                config:
+                  provider: spawn
+              - id: tool-workflow
+                name: '@deepseek-ai/dsh-tool-workflow'

@@ -1,0 +1,80 @@
+# 语料索引模板 —— 复制为 corpus/index.yaml 后按真实论文填写。
+# 这是结构示例，条目为占位，不代表真实论文。字段说明见 corpus/README.md。
+
+meta:
+  schema_version: 1
+  updated: 2026-01-01
+  verified_count: 0
+  built_from: paper/ (N PDFs)
+  extractor: pypdf
+  tool: tools/build_corpus.py
+  manifest: corpus/_manifest.json
+
+papers:
+  # ---------- 方法类 method ----------
+  - id: HMT-M2018-A
+    title: 一种海空重力测量误差分离补偿方法（示例）
+    year: 2018
+    class: method
+    text: corpus/method/HMT-M2018-A.md
+    topics: [海空重力测量, 误差分离, 精度评估]
+    method_atoms: [误差分离, 滤波尺度]
+    revises: []
+    revised_by: []
+    gaps:
+      - gap_id: G1
+        statement: 从正文「针对……问题」段落摘出的可判定缺陷
+        quote: 原文短句（≤30 字）
+        status: candidate   # candidate=待核 / todo=待抽
+    review_value: high
+    status: unverified
+
+  # ---------- 模型改化类 model-revision ----------
+  - id: HMT-MR2020-A
+    title: 基于某边值理论的大地水准面计算模型改化及分析检验（示例）
+    year: 2020
+    class: model-revision
+    text: corpus/model-revision/HMT-MR2020-A.md
+    topics: [边值理论, 大地水准面, 模型改化]
+    method_atoms: [改化, 移去恢复, 远区截断]
+    revises: []
+    revised_by: []
+    gaps:
+      - gap_id: G1
+        statement: 传统模型在边界面存在数值不连续（示例）
+        quote: 逼近边界面时存在数值不连续（示例）
+        status: candidate
+    review_value: high
+    status: unverified
+
+  # ---------- 应用验证类 application ----------
+  - id: HMT-A2022-A
+    title: 某模型在海空重力测量误差检测中的应用（示例）
+    year: 2022
+    class: application
+    text: corpus/application/HMT-A2022-A.md
+    topics: [误差检测, 控制基准, 实测验证]
+    method_atoms: [比对控制基准, 分步检测]
+    revises: []
+    revised_by: []
+    gaps:
+      - gap_id: G1
+        statement: 待从正文「针对……问题」段落摘句
+        quote: 待填
+        status: todo
+    review_value: high
+    status: unverified
+
+  # ---------- 综述体系类 review ----------
+  - id: HMT-R2022-A
+    title: 海空重力测量及应用技术研究若干进展（示例）
+    year: 2022
+    class: review
+    text: corpus/review/HMT-R2022-A.md
+    topics: [技术体系, 研究进展, 评价尺度]
+    method_atoms: []
+    revises: []
+    revised_by: []
+    gaps: []            # 综述不设 gap
+    review_value: medium
+    status: unverified

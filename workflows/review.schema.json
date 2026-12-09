@@ -1,0 +1,53 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["paper_id", "domain_gate", "problem_restatement", "findings", "verdict", "verdict_basis"],
+  "properties": {
+    "paper_id": { "type": "string" },
+    "domain_gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["in_domain", "evidence"],
+      "properties": {
+        "in_domain": { "type": "boolean" },
+        "evidence": { "type": "string" }
+      }
+    },
+    "problem_restatement": { "type": "string" },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["locator", "type", "judgment", "evidence", "required_fix", "severity"],
+        "properties": {
+          "locator": { "type": "string" },
+          "type": {
+            "type": "string",
+            "enum": [
+              "D0-领域不符",
+              "D1-问题不实",
+              "D2-推导起点缺失",
+              "D2-近似未明示",
+              "D2-无定量对比",
+              "D3-仅单层",
+              "D3-统计量不全",
+              "D3-无同口径对比",
+              "D4-指标悬空",
+              "D4-代价未评估",
+              "D5-链条断裂",
+              "D5-结论越界",
+              "D6-模糊断言"
+            ]
+          },
+          "judgment": { "type": "string" },
+          "evidence": { "type": "string" },
+          "required_fix": { "type": "string" },
+          "severity": { "type": "string", "enum": ["blocking", "major", "minor"] }
+        }
+      }
+    },
+    "verdict": { "type": "string", "enum": ["accept", "minor", "major", "reject", "out-of-domain"] },
+    "verdict_basis": { "type": "string" }
+  }
+}

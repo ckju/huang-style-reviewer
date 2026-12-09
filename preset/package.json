@@ -1,0 +1,12 @@
+{
+  "name": "@local/dsh-preset-huang-review",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Agent preset: 黄谟涛范式海洋重力/海空重力论文审稿",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
