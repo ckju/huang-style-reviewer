@@ -11,6 +11,8 @@
 > **免责声明**：本智能体模仿的是黄谟涛研究团队的**学术审查标准与写作范式**，不声称代表其本人观点，
 > 不生成“黄谟涛认为 / 会指出”这类直接引语；领域外稿件会退回并说明“标准不适用”。
 
+![黄氏范式审稿智能体架构](image.png)
+
 ---
 
 ## 它能做什么
@@ -61,6 +63,8 @@ huang-style-reviewer/
 ├─ corpus/
 │  ├─ README.md              语料规范（分类/字段/入库流程）
 │  └─ index.example.yaml     索引模板（复制为 index.yaml 再填）
+├─ calibration/
+│  └─ cases.example.json     回测 case 模板（改化对格式）
 └─ docs/
    └─ CALIBRATION.md         回测校准方法与一次真实对照的结论
 ```
@@ -137,6 +141,11 @@ method（方法类）        ← 默认兜底
 
 校准结论回写到 `skill/huang-style-review/references/misjudgments.md`（四段式：现象/判据/动作/来源），
 下一次审稿即生效。详见 `docs/CALIBRATION.md`。
+
+**如何复现一次回测**：case 格式见 `calibration/cases.example.json`（把你自己的“改化对”填进去；
+`text` 填改化前初稿、`gaps` 填实改稿的“针对……问题”缺陷）。用 `workflow` 工具执行 `workflows/backtest.js`、
+把该 case 作为 `args` 传入即可。该流程在内部语料上实测 `gap_recall = 0.75`（已过 0.60 上线线）。
+**注意**：未公开稿件全文不要放进公开仓库。
 
 ## 边界与限制
 

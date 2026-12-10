@@ -1,0 +1,11 @@
+{
+  "case_id": "example",
+  "paper_id": "your-paper-id",
+  "kind": "真实改化对（改化前初稿 → 改化后实改稿）",
+  "revised_by": "语料里对应实改稿的 id（如 HMT-xxx）",
+  "gaps": [
+    { "gap_id": "G1", "statement": "从实改稿「针对……问题」段落抽出的可判定缺陷（去掉具体数值，写成可判定陈述）" },
+    { "gap_id": "G2", "statement": "第二条缺陷" }
+  ],
+  "text": "改化前初稿的全文（隐去作者与年份）。注意：未公开稿件勿放入公开仓库。"
+}
